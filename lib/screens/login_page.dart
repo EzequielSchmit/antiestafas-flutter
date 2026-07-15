@@ -1,4 +1,5 @@
-import 'package:antiestafas_client/screens/HomeScreen.dart';
+import 'package:antiestafas_client/screens/payments_screen.dart';
+import 'package:antiestafas_client/services/api_service.dart';
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatefulWidget {
@@ -13,8 +14,31 @@ class _LoginPageState extends State<LoginPage> {
 
   final _textController = TextEditingController();
 
-  void _handleLoginButtonPressed(){
-    print("TextField: ${_textController.text}");
+  void _handleLoginButtonPressed() async {
+    String claveIngresada = _textController.text;
+    
+    bool claveEsCorrecta = await ApiService().iniciarSesion(claveIngresada);
+
+    if (!mounted){
+      return;
+    }
+    
+    if (claveEsCorrecta){
+      //Clave correcta:
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => PaymentsScreen(),
+        )
+      );
+    } else {
+      //Clave incorrecta:
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Clave incorrecta.")),
+      );
+    }
+
+    
   }
 
   @override

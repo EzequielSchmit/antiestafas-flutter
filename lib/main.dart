@@ -1,6 +1,5 @@
-import 'package:antiestafas_client/screens/HomeScreen.dart';
-import 'package:antiestafas_client/screens/LoginPage.dart';
-import 'package:antiestafas_client/screens/main_page.dart';
+import 'package:antiestafas_client/screens/payments_screen.dart';
+import 'package:antiestafas_client/screens/login_page.dart';
 import 'package:flutter/material.dart';
 
 

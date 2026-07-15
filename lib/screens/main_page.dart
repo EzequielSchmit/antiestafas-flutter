@@ -1,4 +1,4 @@
-import 'package:antiestafas_client/screens/HomeScreen.dart';
+import 'package:antiestafas_client/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 
 class MainPage extends StatefulWidget {
