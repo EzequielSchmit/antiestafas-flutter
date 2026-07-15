@@ -1,4 +1,3 @@
-import 'package:antiestafas_client/screens/payments_screen.dart';
 import 'package:antiestafas_client/screens/login_page.dart';
 import 'package:flutter/material.dart';
 

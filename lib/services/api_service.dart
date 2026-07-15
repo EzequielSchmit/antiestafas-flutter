@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:antiestafas_client/model/Payment.dart';
+import 'package:antiestafas_client/model/payment.dart';
 import "package:http/http.dart" as http;
 
 class ApiService {
@@ -16,7 +16,7 @@ class ApiService {
   Future<bool> iniciarSesion(String password) async {
     //Supongamos que es correcta la contraseña ingresada (despues implemento el chequeo con el servidor)
     final response = await http.get(
-      Uri.parse("${_urlBase}/api/password-check"),
+      Uri.parse("$_urlBase/api/password-check"),
       headers: {
         "x-api-key": password,
         "Content-Type": "application/json",

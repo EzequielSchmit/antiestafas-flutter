@@ -30,4 +30,9 @@ class Payment {
     return formateadorCorto.format(fecha);
   }
 
+  String getMontoString() {
+    String signo = esMovimientoSaliente ? "-" : "+";
+    
+    return "$signo \$ ${NumberFormat('#,##0.00', 'es_ES').format(monto)}";
+  }
 }

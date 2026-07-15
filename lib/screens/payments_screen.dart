@@ -1,5 +1,6 @@
-import 'package:antiestafas_client/model/Payment.dart';
+import 'package:antiestafas_client/model/payment.dart';
 import 'package:antiestafas_client/services/api_service.dart';
+import 'package:antiestafas_client/widgets/payment_card.dart';
 import 'package:flutter/material.dart';
 
 class PaymentsScreen extends StatefulWidget {
@@ -42,10 +43,16 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
         SnackBar(content: Text("Error al actualizar."))
       );
     }
+  }
+
+  void _handleCloseButtonPressed() async {
     
+    setState(() {
+      _pagos = [];
+    });
     
 
-    
+
   }
 
   @override
@@ -58,7 +65,14 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
         backgroundColor: colors.primary,
         surfaceTintColor: colors.secondary,
         toolbarHeight: 90,
-        title: Text("Inicio de sesión", style: TextStyle(color: colors.onPrimary, fontWeight: FontWeight.bold, fontSize: 28),),
+        title: Text("Ultimos pagos", style: TextStyle(color: colors.onPrimary, fontWeight: FontWeight.bold, fontSize: 28),),
+        actions: [
+          IconButton(
+            onPressed: _handleCloseButtonPressed,
+            icon: Icon(Icons.logout, color: colors.onPrimary,),
+          ),
+          SizedBox(width: 15,)
+        ],
       ),
 
       body: Center(
@@ -77,7 +91,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
             ),
             SizedBox(height: 20,),
             for (Payment pago in _pagos)
-              Text("${pago.referenciaComprobante} ${pago.getFechaString()} - ${pago.monto}")
+              PaymentCard(pago: pago)
             
           ],
         ),
