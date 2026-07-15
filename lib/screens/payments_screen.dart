@@ -50,8 +50,8 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
     setState(() {
       _pagos = [];
     });
-    
 
+    Navigator.pushReplacementNamed(context, '/');
 
   }
 

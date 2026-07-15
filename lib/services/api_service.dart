@@ -30,6 +30,10 @@ class ApiService {
     return false;
   }
 
+  void cerrarSesion() {
+    _password = null;
+  }
+
   Future<List<Payment>> getUltimosPagos() async {
 
     if (_password == null) {
